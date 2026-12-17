@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:android-language}/macosapp",
+            "name": "Debug AppLanguage (macosapp)",
+            "target": "AppLanguage",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug AppLanguage (macosapp)"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:android-language}/macosapp",
+            "name": "Release AppLanguage (macosapp)",
+            "target": "AppLanguage",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release AppLanguage (macosapp)"
+        }
+    ]
+}

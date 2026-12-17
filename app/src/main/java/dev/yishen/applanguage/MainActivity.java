@@ -80,12 +80,6 @@ public class MainActivity extends Activity {
         history = getSharedPreferences("lastRequest", MODE_PRIVATE);
         LinearLayout root = box(LinearLayout.VERTICAL);
         root.setBackgroundColor(PAPER);
-        root.setOnApplyWindowInsetsListener((v, insets) -> {
-            android.graphics.Insets edges = insets.getInsets(WindowInsets.Type.systemBars()
-                    | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
-            v.setPadding(edges.left + dp(18), edges.top, edges.right + dp(18), edges.bottom);
-            return WindowInsets.CONSUMED;
-        });
         getWindow().setDecorFitsSystemWindows(false);
         setContentView(root);
         LinearLayout top = box(LinearLayout.HORIZONTAL);
@@ -145,11 +139,41 @@ public class MainActivity extends Activity {
         list.setAdapter(rows);
         list.setOnItemClickListener((parent,v,i,id) -> choose(visible.get(i)));
         root.addView(list,new LinearLayout.LayoutParams(-1,0,1));
+        LinearLayout footer = box(LinearLayout.HORIZONTAL);
+        footer.setGravity(Gravity.CENTER);
+        footer.addView(authorLink("yishen@mdashen.com", "mailto:yishen@mdashen.com"));
+        footer.addView(text("·", 14, MUTED, false));
+        footer.addView(authorLink("GitHub ↗", "https://github.com/yishen-yishen/appLauguage"));
+        root.addView(footer);
+        root.setOnApplyWindowInsetsListener((view, insets) -> {
+            android.graphics.Insets edges = insets.getInsets(WindowInsets.Type.systemBars()
+                    | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            view.setPadding(edges.left + dp(18), edges.top, edges.right + dp(18), edges.bottom);
+            footer.setVisibility(insets.isVisible(WindowInsets.Type.ime()) ? View.GONE : View.VISIBLE);
+            return WindowInsets.CONSUMED;
+        });
         search.addTextChangedListener(new TextWatcher() {
             public void onTextChanged(CharSequence s,int start,int before,int after) { refresh(); }
             public void beforeTextChanged(CharSequence s,int start,int count,int after) {}
             public void afterTextChanged(Editable s) {}
         });
+    }
+
+    private TextView authorLink(String label, String address) {
+        TextView link = text(label, 13, TEAL, false);
+        link.setGravity(Gravity.CENTER);
+        link.setMinHeight(dp(48));
+        link.setPadding(dp(12), 0, dp(12), 0);
+        link.setOnClickListener(v -> {
+            Uri uri = Uri.parse(address);
+            boolean email = "mailto".equals(uri.getScheme());
+            try {
+                startActivity(new Intent(email ? Intent.ACTION_SENDTO : Intent.ACTION_VIEW, uri));
+            } catch (ActivityNotFoundException | SecurityException failure) {
+                Toast.makeText(this, email ? "未找到可用的邮件应用" : "无法打开 GitHub 链接", Toast.LENGTH_SHORT).show();
+            }
+        });
+        return link;
     }
 
     private CheckBox filterBox(String label) {

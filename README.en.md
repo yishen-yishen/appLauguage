@@ -2,6 +2,8 @@
 
 [简体中文](README.md) · English
 
+The [macOS companion](macosapp/README.md) bundles ADB and lets you select a device and change app languages from your Mac without installing the Android tool. The instructions below cover the Android app.
+
 Set a language for an individual app on Android 13 or later. For example, keep your phone in English and use a Chinese interface in an app that has no language picker. The tool requires a one-time ADB grant and works without root. Its interface is in Chinese.
 
 **The target app must have the requested language resources installed.** This tool does not translate text or download language packs. Apps that read the global system language, use a server-side setting, or override Android’s language preference may ignore the change.
