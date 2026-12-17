@@ -1,0 +1,4 @@
+pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+rootProject.name = 'AppLanguage'
+include ':app', ':demo'
+dependencyResolutionManagement { repositories { google(); mavenCentral() } }

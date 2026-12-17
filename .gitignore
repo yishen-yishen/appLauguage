@@ -1,0 +1,37 @@
+# Android Studio and local SDK paths
+.idea/
+*.iml
+local.properties
+.externalNativeBuild/
+.cxx/
+.kotlin/
+
+# Gradle caches and generated artifacts
+.gradle/
+build/
+captures/
+*.apk
+*.aab
+*.apks
+*.hprof
+*.log
+
+# Signing material and local credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+key.properties
+keystore.properties
+signing.properties
+secrets.properties
+.env
+.env.*
+!.env.example
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+*.swp
